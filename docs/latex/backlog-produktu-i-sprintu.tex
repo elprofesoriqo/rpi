@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{rankit}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{amsmath}
+
+\newcommand{\DocTitle}{Scrum: Backlog produktu i backlog sprintu}
+\newcommand{\DocId}{RPI-RANKIT-SCR-001}
+\newcommand{\DocVersion}{1.0}
+\newcommand{\DocDate}{2026-11-28}
+\newcommand{\DocAuthors}{Igor Jankowski, Piotr Ratkowski, Zachariasz Słupski, Tymon Jezionek}
+\newcommand{\DocStatus}{Gotowy do prezentacji}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\RankItWordmark\quad\small RPI 2026/2027}
+\fancyhead[R]{\small \DocId}
+\fancyfoot[C]{\small \DocId\quad|\quad v\DocVersion\quad|\quad\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+  pdftitle={Scrum: Backlog produktu i backlog sprintu -- RankIt},
+  pdfauthor={Igor Jankowski, Piotr Ratkowski, Zachariasz Słupski, Tymon Jezionek}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.0cm}
+  {\Huge\RankItWordmark\par}
+  \vspace{0.7cm}
+  {\Large Realizacja Projektu Informatycznego 2026/2027\par}
+  \vspace{1.6cm}
+  {\huge\bfseries\color{RankItNavy}\DocTitle\par}
+  \vspace{0.4cm}
+  {\LARGE RankIt\par}
+  \vspace{0.7cm}
+  {\color{RankItTeal}\rule{0.72\textwidth}{1.5pt}\par}
+  \vspace{1.2cm}
+  \begin{tabular}{rl}
+    \textbf{Projekt:} & RankIt -- aplikacja webowa do tworzenia rankingów \\
+    \textbf{Identyfikator:} & \DocId \\
+    \textbf{Wersja:} & \DocVersion \\
+    \textbf{Data:} & \DocDate \\
+    \textbf{Autorzy:} & Igor Jankowski, Piotr Ratkowski, \\
+    & Zachariasz Słupski, Tymon Jezionek \\
+    \textbf{Status:} & \DocStatus \\
+  \end{tabular}
+  \vfill
+  {\large\textcolor{RankItNavy}{Repozytorium:} \href{https://github.com/elprofesoriqo/rpi}{RankIt na GitHubie}\par}
+\end{titlepage}
+
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{2}
+
+\section*{Historia zmian}
+\addcontentsline{toc}{section}{Historia zmian}
+\begin{tabularx}{\textwidth}{p{0.11\textwidth}p{0.17\textwidth}p{0.23\textwidth}L}
+  \toprule
+  \textbf{Wersja} & \textbf{Data} & \textbf{Autor} & \textbf{Opis zmiany} \\
+  \midrule
+  1.0 & 2026-11-28 & Zespół RankIt & Utworzenie raportu: persony, scenariusze biznesowe, backlog produktu, założenia i backlog Sprintu 1, kryteria akceptacji, DoD oraz podsumowanie użycia AI. \\
+  \bottomrule
+\end{tabularx}
+
+% ============================================================================
+\section{O projekcie i produkcie}
+% ============================================================================
+
+\textbf{RankIt} to aplikacja webowa służąca do tworzenia rankingów i grupowego oceniania dowolnych propozycji (np. lokali gastronomicznych, filmów, gier planszowych, miejsc wyjazdowych czy pomysłów projektowych). Dokument stanowi kontynuację pierwszego etapu prac (\texttt{RPI-RANKIT-ORG-001}) i przekłada wstępną wizję produktu na artefakty metodyki Scrum: backlog produktu oraz backlog pierwszego sprintu.
+
+\subsection{Problem biznesowy i proponowane rozwiązanie}
+Podczas wspólnego podejmowania decyzji w małych grupach (paczki znajomych, koła studenckie, zespoły projektowe) propozycje i opinie są zwykle rozproszone w długich wątkach komunikatorów (np. Messenger) lub w nieporęcznych arkuszach kalkulacyjnych. Proste ankiety na czacie obsługują wyłącznie wybór binarny, bez stopniowania ocen i bez czytelnego zestawienia średnich. \textbf{RankIt} rozwiązuje ten problem, oferując jedno lekkie narzędzie webowe, w którym twórca zakłada ranking, zbiera propozycje oraz udostępnia unikalny link, a uczestnicy wystawiają oceny w wybranej skali i od razu widzą automatycznie posortowane wyniki.
+
+\subsection{Zakres produktu i podział ról w Scrumie}
+Pierwsza wersja produktu (MVP) obejmuje tworzenie rankingu, dodawanie pozycji, wystawianie ocen, automatyczne przeliczanie i sortowanie wyników, udostępnianie przez link, walidację danych, responsywność mobilną (RWD), a w kolejnych sprintach również konta użytkowników, edycję ocen, komentarze, zamykanie głosowania oraz wyszukiwanie publicznych rankingów. Poza zakresem MVP pozostają płatności, rekomendacje AI, powiadomienia push oraz integracje z zewnętrznymi serwisami społecznościowymi.
+
+Zgodnie z ustaleniami z dokumentu \texttt{RPI-RANKIT-ORG-001} zespół liczy 4 osoby. W projekcie akademickim role Scrumowe są łączone z zadaniami wytwórczymi, co zostało uwzględnione w rezerwie pojemności w sekcji~\ref{sec:zalozenia}:
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}p{0.27\textwidth}L}
+  \toprule
+  \textbf{Członek zespołu} & \textbf{Rola w Scrumie} & \textbf{Główny obszar prac wytwórczych} \\
+  \midrule
+  Igor Jankowski & Product Owner / Deweloper & Koordynacja backlogu, utrzymanie repozytorium, integracja warstw, walidacja i dokumentacja. \\
+  Piotr Ratkowski & Deweloper (Frontend / UI) & Projekt widoków, formularze, komponent oceniania, tabela wyników i responsywność (RWD). \\
+  Zachariasz Słupski & Deweloper (Backend / DB) & Model danych, API, logika obliczania średniej, zliczanie głosów i rozstrzyganie remisów. \\
+  Tymon Jezionek & Scrum Master / QA & Prowadzenie tablicy i ceremonii Scrum, plan testów, przypadki testowe i weryfikacja przyrostu. \\
+  \bottomrule
+\end{tabularx}
+
+\medskip
+Jako narzędzie wspomagające do prowadzenia backlogu produktu, backlogu sprintu oraz tablicy Kanban wybrano \textbf{GitHub Projects} (\href{https://github.com/users/PitereQ767/projects/1}{RankIt -- Scrum Backlog}) połączony z \textbf{GitHub Issues} w publicznym repozytorium projektu (\href{https://github.com/elprofesoriqo/rpi}{elprofesoriqo/rpi}). Zapewnia to spójność z ustaleniami etapu 1 oraz bezpośrednie powiązanie wymagań z gałęziami kodu i Pull Requestami.
+
+% ============================================================================
+\section{Persony użytkowników}
+% ============================================================================
+
+Na podstawie grup użytkowników końcowych określonych w etapie 1 (,,Twórcy rankingów'' oraz ,,Oceniający i odbiorcy'') opracowano dwie modelowe persony reprezentujące kluczowe profile korzystania z aplikacji RankIt.
+
+\subsection{Persona 1: Maja Kowalczyk -- Twórca rankingu}
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}L}
+  \toprule
+  \textbf{Atrybut} & \textbf{Charakterystyka} \\
+  \midrule
+  \textbf{Profil} & 22 lata, studentka 3. roku informatyki, przewodnicząca koła naukowego w Gdańsku. Korzysta głównie z laptopa na uczelni i smartfona w drodze. \\
+  \textbf{Kontekst użycia} & Regularnie organizuje integracje dla 8--15 osób (wybór pizzerii, pubu, wyjazdu) oraz zbiera oceny tematów prelekcji w kole naukowym. \\
+  \textbf{Cele} & W 2--3 minuty utworzyć czytelny ranking ze zdefiniowaną skalą ocen, wysłać znajomym jeden link na Messengerze, szybko zebrać głosy i zamknąć głosowanie jednoznacznym werdyktem. \\
+  \textbf{Frustracje} & Ankiety na Messengerze nie pozwalają oceniać propozycji w skali (np. 1--5) ani dodawać opisu czy linku do menu; arkusze Google Sheets są nieczytelne na telefonie i podatne na przypadkowe usunięcie formuł. \\
+  \textbf{Oczekiwania wobec RankIt} & Prosty formularz tworzenia rankingu i pozycji, kopiowanie krótkiego linku jednym kliknięciem, automatyczne liczenie średniej i kolejności, późniejsza możliwość edycji/usuwania wpisów oraz zamykania głosowania. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Persona 2: Kacper Zieliński -- Oceniający i odbiorca wyników}
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}L}
+  \toprule
+  \textbf{Atrybut} & \textbf{Charakterystyka} \\
+  \midrule
+  \textbf{Profil} & 24 lata, młodszy programista pracujący zdalnie, pasjonat gier planszowych, kina i lokalnej gastronomii. Często głosuje bezpośrednio z telefonu. \\
+  \textbf{Kontekst użycia} & Otrzymuje od znajomych linki do głosowań grupowych, a w wolnym czasie przegląda gotowe zestawienia najlepszych miejsc i filmów w poszukiwaniu sprawdzonych poleceń. \\
+  \textbf{Cele} & Błyskawicznie wejść przez link, ocenić pozycje bez zbędnych barier, dopisać krótkie uzasadnienie albo brakującą propozycję, a potem sprawdzić wiarygodne wyniki (średnia i liczba głosów). \\
+  \textbf{Frustracje} & Brak informacji, ile osób wystawiło daną średnią (5,0 z 1 głosu vs 4,7 z 10 głosów), nieczytelne tabele na ekranie smartfona, brak możliwości skorygowania własnej oceny po zmianie zdania. \\
+  \textbf{Oczekiwania wobec RankIt} & Wygodny widok mobilny (RWD), szybkie ocenianie gwiazdkami lub punktami, przejrzysta tabela wyników z liczbą głosów, a w kolejnych wersjach edycja własnej oceny, komentarze oraz wyszukiwanie publicznych rankingów. \\
+  \bottomrule
+\end{tabularx}
+
+% ============================================================================
+\section{Scenariusz użycia produktu}
+% ============================================================================
+
+Poniżej opisano dwa spójne scenariusze biznesowe (\emph{business scenarios}) w języku naturalnym, osadzone w docelowym kontekście użycia RankIt przez zamodelowane persony.
+
+\subsection{Scenariusz 1: Grupowy wybór lokalu na piątkową integrację}
+W środę po południu Maja organizuje piątkowe wyjście integracyjne dla dziesięciu osób ze studiów w Gdańsku Wrzeszczu. Zamiast tworzyć kolejną chaotyczną ankietę na grupie Messenger, otwiera aplikację webową \textbf{RankIt} na laptopie i loguje się na swoje konto (docelowo \texttt{PB-08}; w wersji pilotażowej Sprintu 1 korzysta bezpośrednio z widoku tworzenia). Wybiera opcję utworzenia nowego rankingu (\texttt{PB-01}): wpisuje tytuł \emph{,,Gdzie na pizzę we Wrzeszczu -- piątek 19:00''}, dodaje krótki opis z budżetem studenckim oraz wybiera skalę ocen \textbf{1--5 gwiazdek}. W ustawieniach zezwala zaproszonym osobom na dopisywanie własnych propozycji (\texttt{PB-11}).
+
+Następnie Maja dodaje cztery wstępne lokale (\texttt{PB-02}), podając przy każdym nazwę, krótki opis i opcjonalny link do menu. System waliduje poprawność formularzy i adresów URL (\texttt{PB-06}). Maja klika przycisk \emph{,,Kopiuj link''} (\texttt{PB-05}) i wkleja unikalny adres rankingu na grupowy czat.
+
+Kilka minut później Kacper otwiera otrzymany link na swoim smartfonie. Dzięki responsywnemu interfejsowi mobilnemu (\texttt{PB-07}) wszystkie karty lokali i kontrolki ocen są czytelne i wygodne do kliknięcia kciukiem. Kacper ocenia cztery propozycje Mai w skali 1--5 (\texttt{PB-03}), a przy jednym z lokali dopisuje krótki komentarz: \emph{,,Świetne ciasto, ale w piątki konieczna rezerwacja''} (\texttt{PB-12}). Zauważa, że na liście brakuje jego ulubionej neapolitańskiej pizzerii, więc dodaje piątą pozycję i od razu ją ocenia (\texttt{PB-11}). Po godzinie głosuje jeszcze ośmioro znajomych; jedna z osób sprawdza cennik i koryguje swoją wcześniejszą ocenę z 5 na 3 bez dodawania duplikatu głosu (\texttt{PB-09}).
+
+W czwartek wieczorem Maja otwiera stronę rankingu. \textbf{RankIt} automatycznie obliczył średnią arytmetyczną ocen i liczbę głosów dla każdego lokalu, a następnie posortował pozycje malejąco według deterministycznej reguły rozstrzygania remisów (\texttt{PB-04}). Zwycięski lokal uzyskał średnią 4,70 na podstawie 10 głosów. Maja klika \emph{,,Zamknij głosowanie''} (\texttt{PB-13}), aby zamrozić ostateczny wynik, i wysyła na czat potwierdzenie rezerwacji stolika. Cała grupa podjęła decyzję sprawnie, transparentnie i bez przekopywania się przez setki wiadomości.
+
+\subsection{Scenariusz 2: Przeglądanie publicznych rankingów i utrzymanie ich aktualności}
+Po udanym spotkaniu Maja chce udostępnić dopracowaną listę innym studentom. Zmienia tytuł zestawienia na \emph{,,Najlepsze pizzerie w Gdańsku -- edycja studencka''}, oznacza ranking jako publiczny i przypisuje mu kategorię \emph{Gastronomia}. Gdy po miesiącu jeden z lokali zmienia adres, Maja wchodzi w tryb edycji rankingu, poprawia link i usuwa lokal, który został trwale zamknięty (\texttt{PB-10}).
+
+Kilka tygodni później Kacper planuje kolację w nowej dzielnicy i szuka sprawdzonych poleceń w katalogu publicznych rankingów RankIt. Korzysta z wyszukiwarki po tytule oraz filtra kategorii \emph{Gastronomia} (\texttt{PB-14}), znajduje ranking Mai i otwiera szczegóły. Nawet przy rozbudowanej liście kilkudziesięciu lokali strona ładuje się płynnie poniżej 1,5 sekundy (\texttt{PB-16}). Kacper przełącza sortowanie pomiędzy najwyższą średnią a największą liczbą głosów i przegląda rozkład ocen (\texttt{PB-15}), dzięki czemu od razu odróżnia lokal z oceną 5,0 z jednego głosu od sprawdzonego lidera z oceną 4,7 z piętnastu głosów.
+
+\subsection{Śladowalność: wyprowadzenie cech produktu ze scenariuszy}
+\begin{tabularx}{\textwidth}{p{0.47\textwidth}p{0.18\textwidth}L}
+  \toprule
+  \textbf{Zdarzenie ze scenariusza biznesowego} & \textbf{Elementy PB} & \textbf{Wartość dla użytkownika} \\
+  \midrule
+  Utworzenie rankingu ze skalą 1--5 lub 1--10 & \texttt{PB-01} & Szybkie zebranie tematu i reguł w jednym miejscu. \\
+  Dodanie propozycji z opisem i opcjonalnym linkiem & \texttt{PB-02}, \texttt{PB-11} & Jasna lista opcji współtworzona przez grupę. \\
+  Wystawienie i korekta ocen w skali, komentarze & \texttt{PB-03}, \texttt{PB-09}, \texttt{PB-12} & Wiarygodne wyrażenie preferencji i uzasadnienie. \\
+  Automatyczne wyliczenie średniej, remisów i sortowania & \texttt{PB-04}, \texttt{PB-15} & Błyskawiczne wyłonienie lidera i ocena rzetelności. \\
+  Udostępnienie linku i głosowanie ze smartfona & \texttt{PB-05}, \texttt{PB-07} & Niski próg wejścia dla całej grupy na czacie. \\
+  Walidacja wejścia, konta, edycja i zamykanie głosowania & \texttt{PB-06}, \texttt{PB-08}, \texttt{PB-10}, \texttt{PB-13} & Spójność danych, brak duplikatów i trwały wynik. \\
+  Katalog publicznych rankingów i szybkie ładowanie & \texttt{PB-14}, \texttt{PB-16} & Ponowne wykorzystanie wiedzy przy płynnym działaniu. \\
+  \bottomrule
+\end{tabularx}
+
+% ============================================================================
+\section{Backlog produktu}
+% ============================================================================
+
+\subsection{Wyjaśnienie jednostek, skal i zasad sortowania}
+Wszystkie elementy backlogu produktu (\emph{Product Backlog Items}, PBI) są ewidencjonowane w \textbf{GitHub Projects} jako powiązane zgłoszenia \textbf{GitHub Issues} w repozytorium \texttt{elprofesoriqo/rpi}.
+
+\begin{itemize}
+  \item \textbf{Identyfikator (\texttt{ID}):} Unikalny kod \texttt{PB-01}--\texttt{PB-17} umieszczany w tytule zgłoszenia (\texttt{[PB-01] ...}) oraz w polu własnym \texttt{PB ID} projektu GitHub.
+  \item \textbf{Typ wymagania:} \textbf{F} -- wymaganie funkcjonalne zapisane w formacie \emph{User Story} (\emph{Jako [rola], chcę [akcja], aby [korzyść]}); \textbf{NF} -- wymaganie pozafunkcjonalne (bezpieczeństwo/walidacja, responsywność RWD, wydajność).
+  \item \textbf{Priorytet dla interesariuszy (skala MoSCoW + wartość biznesowa 1--100):}
+    \begin{itemize}
+      \item \textbf{Must (P1, 80--100 pkt):} wymagania krytyczne dla minimalnego użytecznego produktu (MVP).
+      \item \textbf{Should (P2, 60--79 pkt):} ważne funkcje istotnie podnoszące użyteczność aplikacji.
+      \item \textbf{Could (P3, 40--59 pkt):} funkcje pożądane, realizowane po zabezpieczeniu rdzenia MVP.
+      \item \textbf{Won't (P4, poniżej 40 pkt):} funkcje świadomie odłożone poza pierwszą wersję demonstracyjną.
+    \end{itemize}
+  \item \textbf{Rozmiar dla zespołu (\emph{Story Points}, SP):} Relatywna miara złożoności, pracochłonności i niepewności szacowana przez zespół metodą \emph{Planning Poker} w zmodyfikowanym ciągu Fibonacciego: \textbf{1, 2, 3, 5, 8, 13}. Jako punkt odniesienia (\emph{baseline}) przyjęto \textbf{2 SP} -- prostą, dobrze zrozumianą funkcję z pojedynczym widokiem/akcją i testem (np. generowanie i kopiowanie unikalnego linku \texttt{PB-05}). Elementy \textbf{8 SP} są traktowane jako duże i wymagają starannej dekompozycji przed wejściem do sprintu, a elementy \textbf{13 SP} muszą zostać podzielone na mniejsze historie.
+  \item \textbf{Sposób posortowania listy w backlogu:} Elementy w widoku \emph{Product Backlog} w GitHub Projects są ułożone w jednej, ścisłej kolejności od góry do dołu (pozycja 1 = najwyższy priorytet realizacji) według trzech kryteriów stosowanych kaskadowo:
+    \begin{enumerate}
+      \item priorytet biznesowy dla interesariuszy (\emph{Must} $\rightarrow$ \emph{Should} $\rightarrow$ \emph{Could} $\rightarrow$ \emph{Won't}),
+      \item zależności techniczne i domenowe (najpierw fundament: utworzenie rankingu $\rightarrow$ dodanie pozycji $\rightarrow$ ocenianie $\rightarrow$ wyniki $\rightarrow$ link, walidacja i RWD; następnie konta i funkcje rozszerzające),
+      \item stosunek wartości biznesowej do rozmiaru (ROI) oraz minimalizacja ryzyka wczesnym dostarczeniem kompletnej ścieżki end-to-end (\emph{vertical slice}).
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Zestawienie elementów backlogu produktu}
+Tabela~\ref{tab:product-backlog} zawiera kompletny backlog produktu RankIt (17 elementów: 14 funkcjonalnych i 3 pozafunkcjonalne, łącznie \textbf{64 SP}).
+
+\small
+\begin{longtable}{P{0.08\textwidth}P{0.46\textwidth}C{0.05\textwidth}C{0.11\textwidth}C{0.06\textwidth}C{0.06\textwidth}C{0.09\textwidth}}
+  \caption{Backlog produktu RankIt uporządkowany według priorytetu realizacji.}\label{tab:product-backlog}\\
+  \toprule
+  \textbf{ID} & \textbf{Cecha produktu / User Story} & \textbf{Typ} & \textbf{Priorytet} & \textbf{Wart.} & \textbf{SP} & \textbf{Plan} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Cecha produktu / User Story} & \textbf{Typ} & \textbf{Priorytet} & \textbf{Wart.} & \textbf{SP} & \textbf{Plan} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{7}{r}{\footnotesize\emph{Ciąg dalszy na następnej stronie}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{PB-01} & \textbf{Tworzenie nowego rankingu.} Jako twórca rankingu chcę utworzyć ranking (tytuł, opis, skala ocen 1--5 lub 1--10), aby zebrać propozycje grupy w jednym miejscu. & F & Must (P1) & 100 & 5 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-02} & \textbf{Dodawanie i wyświetlanie pozycji.} Jako twórca rankingu chcę dodawać oceniane pozycje (nazwa, opis, opcjonalny URL) i widzieć ich listę, aby uczestnicy wiedzieli, co oceniają. & F & Must (P1) & 95 & 5 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-03} & \textbf{Wystawianie ocen pozycjom.} Jako oceniający chcę przyznać ocenę wybranym pozycjom w ustalonej skali, aby wyrazić swoją preferencję. & F & Must (P1) & 95 & 5 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-04} & \textbf{Obliczanie średniej i sortowanie wyników.} Jako odbiorca chcę widzieć automatycznie wyliczoną średnią, liczbę głosów i malejącą kolejność (z regułą remisów), aby szybko wyłonić zwycięzcę. & F & Must (P1) & 90 & 3 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-05} & \textbf{Udostępnianie unikalnym linkiem.} Jako twórca rankingu chcę skopiować krótki, unikalny link do rankingu, aby łatwo zaprosić znajomych do głosowania przez czat. & F & Must (P1) & 85 & 2 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-06} & \textbf{Walidacja danych i bezpieczeństwo wejścia.} Jako interesariusz chcę, aby formularze i API walidowały zakres ocen, wymagane pola, limity znaków i sanityzowały wejście (ochrona XSS), aby dane były spójne i bezpieczne. & NF & Must (P1) & 80 & 3 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-07} & \textbf{Responsywny interfejs mobilny (RWD).} Jako oceniający na smartfonie chcę wygodnie przeglądać i oceniać ranking na ekranach od 360~px szerokości, aby głosować od razu po kliknięciu linku. & NF & Must (P1) & 80 & 3 & Sprint 1 \\
+  \addlinespace[3pt]
+  \texttt{PB-08} & \textbf{Rejestracja i logowanie użytkowników.} Jako użytkownik chcę założyć konto i zalogować się (e-mail i hasło), aby przypisać rankingi i głosy do profilu oraz blokować wielokrotne głosowanie. & F & Must (P1) & 85 & 8 & Sprint 2 \\
+  \addlinespace[3pt]
+  \texttt{PB-09} & \textbf{Edycja własnej oceny i blokada duplikatów.} Jako oceniający chcę zmienić wcześniej wystawioną ocenę zamiast dodawać drugi głos, aby wynik odzwierciedlał aktualną opinię. & F & Should (P2) & 75 & 3 & Sprint 2 \\
+  \addlinespace[3pt]
+  \texttt{PB-10} & \textbf{Edycja i usuwanie rankingu oraz pozycji.} Jako twórca chcę edytować opis lub usuwać nieaktualne pozycje i rankingi, aby utrzymywać listę w aktualnym stanie. & F & Should (P2) & 70 & 3 & Sprint 2 \\
+  \addlinespace[3pt]
+  \texttt{PB-11} & \textbf{Dodawanie propozycji przez uczestników.} Jako twórca chcę włączać lub wyłączać możliwość dopisywania pozycji przez uczestników, aby grupa mogła wspólnie rozwijać listę. & F & Should (P2) & 65 & 3 & Sprint 2 \\
+  \addlinespace[3pt]
+  \texttt{PB-12} & \textbf{Krótkie komentarze przy ocenach.} Jako oceniający chcę dopisać krótkie uzasadnienie do oceny, aby inni znali powód mojego wyboru. & F & Should (P2) & 60 & 3 & Sprint 3 \\
+  \addlinespace[3pt]
+  \texttt{PB-13} & \textbf{Zamykanie głosowania.} Jako twórca chcę zamknąć głosowanie po ustalonym terminie, aby zablokować nowe oceny i utrwalić ostateczny wynik. & F & Should (P2) & 60 & 2 & Sprint 3 \\
+  \addlinespace[3pt]
+  \texttt{PB-14} & \textbf{Katalog publicznych rankingów i wyszukiwanie.} Jako odbiorca chcę przeglądać publiczne rankingi, filtrować je po kategorii i wyszukiwać po tytule, aby korzystać z gotowych zestawień. & F & Could (P3) & 50 & 5 & Sprint 3 \\
+  \addlinespace[3pt]
+  \texttt{PB-15} & \textbf{Przełączanie sortowania i rozkład ocen.} Jako odbiorca chcę sortować po średniej, liczbie głosów lub nazwie oraz widzieć rozkład ocen, aby ocenić wiarygodność wyniku. & F & Could (P3) & 45 & 3 & Sprint 3 \\
+  \addlinespace[3pt]
+  \texttt{PB-16} & \textbf{Wydajność dla większych rankingów.} Jako użytkownik chcę, aby ranking zawierający co najmniej 100 pozycji i 500 ocen ładował się poniżej 1,5~s (95. percentyl), aby praca była płynna. & NF & Could (P3) & 40 & 3 & Sprint 3 \\
+  \addlinespace[3pt]
+  \texttt{PB-17} & \textbf{Eksport wyników do pliku CSV/PDF.} Jako twórca chcę wyeksportować podsumowanie rankingu do pliku CSV lub PDF, aby zarchiwizować wyniki poza aplikacją. & F & Won't (P4) & 25 & 5 & Poza MVP \\
+  \midrule
+  \multicolumn{5}{r}{\textbf{Razem Product Backlog (17 elementów: 14 F, 3 NF):}} & \textbf{64} & \\
+\end{longtable}
+\normalsize
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/github-product-backlog.png}
+  \caption{Widok Product Backlog (\texttt{PB-01}--\texttt{PB-17}) w narzędziu GitHub Projects.}
+\end{figure}
+
+% ============================================================================
+\section{Założenia i dobór zakresu sprintu}\label{sec:zalozenia}
+% ============================================================================
+
+\subsection{Ramy czasowe, pojemność zespołu i rezerwa pozawytwórcza}
+Dla pierwszego sprintu przyjęto iterację \textbf{2-tygodniową (14 dni kalendarzowych / 10 dni roboczych)} w terminie \textbf{30.11.2026 -- 13.12.2026}. Zespół realizuje projekt w warunkach akademickich (5. semestr studiów), co oznacza pracę w niepełnym wymiarze godzin (średnio 9--10~h tygodniowo na osobę).
+
+\begin{itemize}
+  \item \textbf{Pojemność brutto zespołu:} \textbf{78,0~h} (Igor: 20~h, Piotr: 20~h, Zachariasz: 20~h, Tymon: 18~h -- 2~h mniej z uwagi na zaplanowane kolokwium w drugim tygodniu sprintu).
+  \item \textbf{Rezerwa na pracę inną niż wytwarzanie (20,0~h, tj. 25,6\% pojemności brutto):}
+    \begin{itemize}
+      \item Planowanie sprintu (\emph{Sprint Planning}): 1,5~h $\times$ 4 osoby = \textbf{6,0~h},
+      \item Spotkania synchronizacyjne i bieżąca komunikacja (\emph{Daily}/Messenger/tablica): 1,0~h $\times$ 4 osoby = \textbf{4,0~h},
+      \item Przegląd sprintu, retrospektywa i przygotowanie demonstracji (\emph{Review \& Retro}): 1,5~h $\times$ 4 osoby = \textbf{6,0~h},
+      \item Rezerwa na nieprzewidziane trudności, blokery techniczne i narzut administracyjny (Code Review/PR): 1,0~h $\times$ 4 osoby = \textbf{4,0~h}.
+    \end{itemize}
+  \item \textbf{Pojemność netto na zadania wytwórcze:} $78{,}0\text{~h} - 20{,}0\text{~h} = \mathbf{58{,}0\text{~h}}$.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{p{0.26\textwidth}C{0.15\textwidth}C{0.17\textwidth}C{0.16\textwidth}L}
+  \toprule
+  \textbf{Członek zespołu} & \textbf{Brutto [h]} & \textbf{Rezerwa [h]} & \textbf{Netto [h]} & \textbf{Uwagi planistyczne} \\
+  \midrule
+  Igor Jankowski & 20,0 & 5,0 & \textbf{15,0} & Zawiera obsługę backlogu (PO) i integrację PR. \\
+  Piotr Ratkowski & 20,0 & 5,0 & \textbf{15,0} & Pełna dostępność na widoki UI i RWD. \\
+  Zachariasz Słupski & 20,0 & 5,0 & \textbf{15,0} & Pełna dostępność na model danych i API. \\
+  Tymon Jezionek & 18,0 & 5,0 & \textbf{13,0} & Zmniejszona dostępność (kolokwium w 2. tyg.) + rola SM. \\
+  \midrule
+  \textbf{Razem zespół} & \textbf{78,0} & \textbf{20,0} & \textbf{58,0} & \textbf{Rezerwa: 25,6\% pojemności brutto.} \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Zakładana prędkość zespołu}
+Ponieważ Sprint 1 jest pierwszą iteracją wytwórczą projektu RankIt, zespół nie dysponuje jeszcze historyczną (osiągniętą) średnią prędkością z poprzednich sprintów. Na podstawie wspólnej kalibracji punktu referencyjnego (\texttt{2 SP} $\approx$ 4--5~h pracy netto przy etapie rozruchu aplikacji) przyjęto przelicznik orientacyjny ok. \textbf{2,0--2,3~h netto na 1~SP}. Dla pojemności netto \textbf{58,0~h} wyznacza to zakładany przedział prędkości początkowej \textbf{25--28~SP}. Zespół przyjął konserwatywny, realistyczny poziom \textbf{zakładanej prędkości = 26~SP}. Rzeczywista liczba ukończonych Story Points po Sprincie 1 posłuży jako punkt wyjścia do korekty prędkości w Sprincie 2.
+
+\subsection{Wybrane elementy PB i uzasadnienie doboru zakresu Sprintu 1}
+Do realizacji w Sprincie 1 wybrano siedem najwyżej sklasyfikowanych elementów backlogu produktu: \texttt{PB-01} (5~SP), \texttt{PB-02} (5~SP), \texttt{PB-03} (5~SP), \texttt{PB-04} (3~SP), \texttt{PB-05} (2~SP), \texttt{PB-06} (3~SP) oraz \texttt{PB-07} (3~SP) -- łącznie \textbf{26~SP} (100\% zakładanej prędkości; suma oszacowań zadań wytwórczych wynosi \textbf{56,0~h}, czyli 96,6\% pojemności netto z 2-godzinnym marginesem bezpieczeństwa).
+
+\textbf{Uzasadnienie wyboru zakresu:}
+\begin{enumerate}
+  \item \textbf{Kompletny przekrój pionowy (\emph{vertical slice}):} Elementy \texttt{PB-01}--\texttt{PB-05} tworzą zamknięty, w pełni demonstrowalny przepływ użytkownika: utworzenie rankingu $\rightarrow$ dodanie pozycji $\rightarrow$ udostępnienie linku $\rightarrow$ wystawienie ocen $\rightarrow$ automatyczne posortowanie wyników.
+  \item \textbf{Jakość wbudowana od pierwszego sprintu:} Włączenie wymagań pozafunkcjonalnych \texttt{PB-06} (walidacja i bezpieczeństwo wejścia) oraz \texttt{PB-07} (responsywność RWD) już w Sprincie 1 eliminuje narastanie długu technicznego i gwarantuje, że podczas demonstracji aplikacja będzie działać poprawnie również na smartfonach.
+  \item \textbf{Świadome odłożenie \texttt{PB-08} (konta użytkowników, 8~SP) do Sprintu 2:} Dodanie modułu rejestracji i logowania podniosłoby obciążenie Sprintu 1 do 34~SP, co znacznie przekracza pojemność zespołu (58~h netto) i stwarza wysokie ryzyko niedowiezienia działającego przyrostu. W Sprincie 1 głosowanie opiera się na lekkim identyfikatorze sesji przeglądarkowej, a pełne uwierzytelnianie (\texttt{PB-08}) i edycja głosów (\texttt{PB-09}) otworzą Sprint 2.
+  \item \textbf{Równomierne wykorzystanie kompetencji:} Wybrany zestaw rozkłada pracę równomiernie pomiędzy wszystkie cztery obszary odpowiedzialności (Igor: 14~h, Piotr: 14~h, Zachariasz: 15~h, Tymon: 13~h), bez powstawania wąskich gardeł.
+\end{enumerate}
+
+% ============================================================================
+\section{Cel sprintu}
+% ============================================================================
+
+\begin{center}
+  \setlength{\fboxsep}{10pt}
+  \setlength{\fboxrule}{1pt}
+  \fcolorbox{RankItNavy}{RankItPale}{%
+    \begin{minipage}{0.94\textwidth}
+      \textbf{\color{RankItNavy}Cel Sprintu 1 (30.11.2026 -- 13.12.2026):}\\[4pt]
+      \emph{,,Dostarczenie działającego, zwalidowanego i responsywnego rdzenia aplikacji webowej RankIt, umożliwiającego twórcy utworzenie nowego rankingu, dodanie pozycji i udostępnienie go grupie przez unikalny link, a uczestnikom -- wystawienie ocen na komputerze lub smartfonie oraz natychmiastowe zobaczenie automatycznie posortowanych wyników.''}
+    \end{minipage}%
+  }
+\end{center}
+
+\textbf{Wartość biznesowa przyrostu dla interesariuszy:}
+\begin{itemize}
+  \item \textbf{Dla użytkowników końcowych (Maja i Kacper):} Po zakończeniu Sprintu 1 aplikacja rozwiązuje podstawowy problem zdefiniowany w Scenariuszu 1 -- grupa może przeprowadzić realne, szybkie głosowanie na lokal lub pomysł za pomocą jednego linku zamiast chaotycznej dyskusji na czacie.
+  \item \textbf{Dla opiekuna przedmiotu i zespołu:} Zespół prezentuje działający przyrost oprogramowania (\emph{working increment}), weryfikując architekturę, model danych, ergonomię interfejsu i proces pracy w GitHub Projects przed rozbudową systemu o konta użytkowników i katalog publiczny.
+\end{itemize}
+
+% ============================================================================
+\section{Backlog sprintu}
+% ============================================================================
+
+\subsection{Metryka Sprintu 1}
+\begin{itemize}
+  \item \textbf{Data rozpoczęcia:} 30.11.2026 (poniedziałek) \quad|\quad \textbf{Data zakończenia:} 13.12.2026 (niedziela)
+  \item \textbf{Zakres:} 7 elementów Product Backlogu (\texttt{PB-01}--\texttt{PB-07}), łącznie \textbf{26~SP}, rozbitych na \textbf{25 zadań wytwórczych} (\texttt{T-01}--\texttt{T-25}) o łącznej pracochłonności \textbf{56,0~h} (pojemność netto: 58,0~h).
+  \item \textbf{Stan na tablicy Kanban w dniu planowania (28.11.2026):} Wszystkie zadania Sprintu 1 znajdują się w kolumnie \texttt{To Do (Sprint 1)}, gotowe do podjęcia w dniu rozpoczęcia sprintu. Przyjęty przepływ kolumn w GitHub Projects: \texttt{Backlog} $\rightarrow$ \texttt{To Do (Sprint 1)} $\rightarrow$ \texttt{In Progress} (limit WIP: 4, maks. 1 aktywne zadanie na osobę) $\rightarrow$ \texttt{In Review} (limit WIP: 2) $\rightarrow$ \texttt{Done}.
+\end{itemize}
+
+\subsection{Dekompozycja elementów PB na zadania wytwórcze}
+\small
+\begin{longtable}{P{0.08\textwidth}P{0.08\textwidth}P{0.47\textwidth}P{0.15\textwidth}C{0.06\textwidth}C{0.08\textwidth}}
+  \caption{Backlog Sprintu 1 z podziałem na zadania wytwórcze oszacowane w godzinach.}\label{tab:sprint-backlog}\\
+  \toprule
+  \textbf{PBI} & \textbf{Zad.} & \textbf{Opis zadania wytwórczego} & \textbf{Właściciel} & \textbf{Est. [h]} & \textbf{Status} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{PBI} & \textbf{Zad.} & \textbf{Opis zadania wytwórczego} & \textbf{Właściciel} & \textbf{Est. [h]} & \textbf{Status} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{6}{r}{\footnotesize\emph{Ciąg dalszy na następnej stronie}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{PB-01} & \texttt{T-01} & Inicjalizacja szkieletu aplikacji (struktura frontend/backend, konfiguracja bazy danych i skryptu uruchomieniowego). & I. Jankowski & 3 & To Do \\
+  (5~SP) & \texttt{T-02} & Zaprojektowanie modelu danych \texttt{Ranking} (id, slug, tytuł, opis, skala ocen, data utworzenia) i migracji DB. & Z. Słupski & 2 & To Do \\
+  \emph{12~h} & \texttt{T-03} & Implementacja endpointów API \texttt{POST /api/rankings} oraz \texttt{GET /api/rankings/:slug}. & Z. Słupski & 2 & To Do \\
+   & \texttt{T-04} & Projekt i implementacja widoku oraz formularza tworzenia rankingu (wybór skali 1--5 lub 1--10). & P. Ratkowski & 3 & To Do \\
+   & \texttt{T-05} & Testy jednostkowe i akceptacyjne ścieżki tworzenia rankingu. & T. Jezionek & 2 & To Do \\
+  \midrule
+  \texttt{PB-02} & \texttt{T-06} & Rozszerzenie modelu danych o encję \texttt{RankingItem} (relacja z \texttt{Ranking}, nazwa, opis, opcjonalny URL). & Z. Słupski & 2 & To Do \\
+  (5~SP) & \texttt{T-07} & Implementacja endpointów API \texttt{POST} i \texttt{GET /api/rankings/:slug/items}. & Z. Słupski & 2 & To Do \\
+  \emph{9~h} & \texttt{T-08} & Implementacja widoku listy pozycji oraz formularza dodawania nowej pozycji na stronie rankingu. & P. Ratkowski & 3 & To Do \\
+   & \texttt{T-09} & Scenariusze testowe dodawania i wyświetlania pozycji (w tym pusty ranking i opcjonalny link). & T. Jezionek & 2 & To Do \\
+  \midrule
+  \texttt{PB-03} & \texttt{T-10} & Model danych \texttt{Vote} (wartość oceny, identyfikator sesji głosującego, timestamp) i zapis w DB. & Z. Słupski & 2 & To Do \\
+  (5~SP) & \texttt{T-11} & Endpoint API \texttt{POST /api/items/:id/votes} z obsługą identyfikatora sesji przeglądarkowej. & Z. Słupski & 3 & To Do \\
+  \emph{10~h} & \texttt{T-12} & Interaktywny komponent oceniania (1--5 gwiazdek / 1--10 punktów) z potwierdzeniem zapisu. & P. Ratkowski & 3 & To Do \\
+   & \texttt{T-13} & Testy wystawiania ocen dla obu skal i weryfikacja komunikatów zwrotnych. & T. Jezionek & 2 & To Do \\
+  \midrule
+  \texttt{PB-04} & \texttt{T-14} & Logika obliczania średniej (zaokrąglenie do 2 miejsc), zliczania głosów i reguły rozstrzygania remisów. & Z. Słupski & 2 & To Do \\
+  (3~SP) & \texttt{T-15} & Komponent uporządkowanej tabeli wyników (miejsce, średnia, liczba głosów) na widoku rankingu. & P. Ratkowski & 2 & To Do \\
+  \emph{8~h} & \texttt{T-16} & Integracja frontend--backend, obsługa stanów ładowania i błędów przy odświeżaniu wyników. & I. Jankowski & 2 & To Do \\
+   & \texttt{T-17} & Testy jednostkowe agregacji wyników (0 głosów, ułamkowe średnie, remisy, kolejność). & T. Jezionek & 2 & To Do \\
+  \midrule
+  \texttt{PB-05} & \texttt{T-18} & Generowanie krótkiego, niezgadywalnego \texttt{slug} URL oraz konfiguracja routingu strony rankingu. & I. Jankowski & 2 & To Do \\
+  (2~SP) & \texttt{T-19} & Przycisk ,,Kopiuj link'' (Clipboard API + powiadomienie) oraz obsługa widoku 404 dla błędnego adresu. & I. Jankowski & 2 & To Do \\
+  \emph{5~h} & \texttt{T-20} & Testy otwierania linku w osobnej sesji/przeglądarce oraz test nieistniejącego \texttt{slug}. & T. Jezionek & 1 & To Do \\
+  \midrule
+  \texttt{PB-06} & \texttt{T-21} & Walidacja schematów wejściowych po stronie API (limity znaków, URL, zakres skali) i ochrona przed XSS. & I. Jankowski & 3 & To Do \\
+  (3~SP) & \texttt{T-22} & Walidacja formularzy po stronie UI i ujednolicenie czytelnych komunikatów błędów przy polach. & I. Jankowski & 2 & To Do \\
+  \emph{7~h} & \texttt{T-23} & Testy negatywne (puste pola, ocena spoza skali, tagi \texttt{<script>}, przekroczony limit znaków). & T. Jezionek & 2 & To Do \\
+  \midrule
+  \texttt{PB-07} & \texttt{T-24} & Stylowanie responsywne (RWD) formularzy, kart pozycji i tabeli wyników dla ekranów od 360~px. & P. Ratkowski & 3 & To Do \\
+  (3~SP) & \texttt{T-25} & Testy RWD w narzędziach deweloperskich i na smartfonach (szerokości 360~px, 768~px, 1280~px). & T. Jezionek & 2 & To Do \\
+  \emph{5~h} & & & & & \\
+  \midrule
+  \multicolumn{4}{r}{\textbf{Razem Sprint 1 (7 PBI, 26 SP, 25 zadań):}} & \textbf{56} & \\
+\end{longtable}
+\normalsize
+
+\subsection{Bilans obciążenia członków zespołu w Sprincie 1}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}C{0.18\textwidth}C{0.18\textwidth}C{0.16\textwidth}L}
+  \toprule
+  \textbf{Członek zespołu} & \textbf{Liczba zadań} & \textbf{Suma estymat [h]} & \textbf{Limit netto [h]} & \textbf{Wykorzystanie} \\
+  \midrule
+  Igor Jankowski & 6 & 14,0 & 15,0 & 93,3\% (bufor 1,0~h) \\
+  Piotr Ratkowski & 5 & 14,0 & 15,0 & 93,3\% (bufor 1,0~h) \\
+  Zachariasz Słupski & 7 & 15,0 & 15,0 & 100,0\% \\
+  Tymon Jezionek & 7 & 13,0 & 13,0 & 100,0\% \\
+  \midrule
+  \textbf{Razem} & \textbf{25} & \textbf{56,0} & \textbf{58,0} & \textbf{96,6\% (bufor 2,0~h)} \\
+  \bottomrule
+\end{tabularx}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/github-sprint-backlog.png}
+  \caption{Widok Sprint 1 Backlog (\texttt{PB-01}--\texttt{PB-07}) z estymacjami Story Points oraz godzin w GitHub Projects.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{../assets/github-kanban-board.png}
+  \caption{Tablica Kanban Sprintu 1 (\texttt{Sprint 1 Board}) w GitHub Projects z kolumnami \texttt{Todo}, \texttt{In progress}, \texttt{In Review} i \texttt{Done}.}
+\end{figure}
+
+% ============================================================================
+\section{Kryteria akceptacji}
+% ============================================================================
+
+Wszystkie kryteria akceptacji dla elementów zakwalifikowanych do Sprintu 1 zostały zdefiniowane w formacie \textbf{Mając -- Kiedy -- Wtedy} (\emph{Given--When--Then}) i wpisane jako listy kontrolne (\texttt{- [ ]}) w opisach odpowiadających im zgłoszeń GitHub Issues.
+
+\subsection{Kryteria akceptacji elementów Backlog Sprintu 1}
+
+\textbf{\texttt{PB-01} -- Tworzenie nowego rankingu}
+\begin{itemize}
+  \item \textbf{AC-01.1:} \emph{Mając} otwarty formularz nowego rankingu, \emph{kiedy} użytkownik wpisze tytuł (3--100 znaków), opcjonalny opis (do 500 znaków), wybierze skalę \texttt{1--5} lub \texttt{1--10} i zatwierdzi formularz, \emph{wtedy} ranking zostaje zapisany w bazie danych, a użytkownik przekierowany na unikalną stronę utworzonego rankingu.
+  \item \textbf{AC-01.2:} \emph{Mając} pusty tytuł lub tytuł krótszy niż 3 znaki, \emph{kiedy} użytkownik spróbuje utworzyć ranking, \emph{wtedy} formularz blokuje zapis i wyświetla czytelny komunikat błędu przy polu tytułu.
+  \item \textbf{AC-01.3:} \emph{Mając} utworzony ranking, \emph{kiedy} użytkownik odświeży stronę w przeglądarce, \emph{wtedy} tytuł, opis i wybrana skala ocen są wczytywane trwale z bazy danych.
+\end{itemize}
+
+\textbf{\texttt{PB-02} -- Dodawanie i wyświetlanie pozycji w rankingu}
+\begin{itemize}
+  \item \textbf{AC-02.1:} \emph{Mając} otwarty istniejący ranking, \emph{kiedy} użytkownik doda pozycję z nazwą (2--100 znaków), opcjonalnym opisem (do 300 znaków) i opcjonalnym poprawnym adresem URL (\texttt{http://} lub \texttt{https://}), \emph{wtedy} pozycja pojawia się na liście bez konieczności ręcznego przeładowania strony.
+  \item \textbf{AC-02.2:} \emph{Mając} nowy ranking bez żadnych pozycji, \emph{kiedy} użytkownik otworzy jego stronę, \emph{wtedy} wyświetlany jest przyjazny komunikat zachęcający do dodania pierwszej propozycji.
+  \item \textbf{AC-02.3:} \emph{Mając} pozycję z uzupełnionym polem URL, \emph{kiedy} użytkownik kliknie link przy pozycji, \emph{wtedy} strona zewnętrzna otwiera się w nowej karcie z atrybutami bezpieczeństwa \texttt{noopener noreferrer}.
+\end{itemize}
+
+\textbf{\texttt{PB-03} -- Wystawianie ocen pozycjom w rankingu}
+\begin{itemize}
+  \item \textbf{AC-03.1:} \emph{Mając} ranking ze skalą \texttt{1--5} (lub \texttt{1--10}), \emph{kiedy} oceniający wybierze wartość mieszczącą się w skali i zatwierdzi głos, \emph{wtedy} ocena zostaje zapisana w bazie danych, a interfejs wyświetla potwierdzenie zapisu.
+  \item \textbf{AC-03.2:} \emph{Mając} oddany głos dla danej pozycji w bieżącej sesji przeglądarkowej, \emph{kiedy} użytkownik spróbuje ponownie zagłosować na tę samą pozycję z tej samej sesji, \emph{wtedy} system informuje o oddanym już głosie i nie dopisuje duplikatu w bazie.
+  \item \textbf{AC-03.3:} \emph{Mając} próbę wysłania przez API oceny spoza dozwolonej skali (np. 0, 6 w skali 1--5 lub wartość niecałkowita), \emph{wtedy} backend zwraca kod błędu \texttt{400 Bad Request} i odrzuca zapis.
+\end{itemize}
+
+\textbf{\texttt{PB-04} -- Automatyczne obliczanie średniej i sortowanie wyników}
+\begin{itemize}
+  \item \textbf{AC-04.1:} \emph{Mając} pozycję z oddanymi głosami (np. 5, 4, 5), \emph{kiedy} wyświetlana jest tabela wyników, \emph{wtedy} widoczna jest średnia arytmetyczna zaokrąglona do 2 miejsc po przecinku (\texttt{4,67}) oraz dokładna liczba głosów (\texttt{3}).
+  \item \textbf{AC-04.2:} \emph{Mając} kilka ocenionych pozycji, \emph{kiedy} pojawi się nowa ocena, \emph{wtedy} ranking automatycznie przelicza kolejność malejąco według średniej; w przypadku remisu średniej wyżej znajduje się pozycja z większą liczbą głosów, a następnie według kolejności alfabetycznej nazwy.
+  \item \textbf{AC-04.3:} \emph{Mając} pozycję bez żadnej oceny (0 głosów), \emph{kiedy} wyświetlana jest tabela wyników, \emph{wtedy} pozycja pokazuje etykietę ,,Brak ocen'' zamiast \texttt{NaN}/\texttt{0,00} i jest wyświetlana na końcu rankingu.
+\end{itemize}
+
+\textbf{\texttt{PB-05} -- Udostępnianie rankingu unikalnym linkiem}
+\begin{itemize}
+  \item \textbf{AC-05.1:} \emph{Mając} utworzony ranking, \emph{kiedy} twórca kliknie przycisk ,,Kopiuj link'', \emph{wtedy} pełny adres URL zawierający unikalny \texttt{slug} trafia do schowka systemowego i pojawia się komunikat potwierdzający.
+  \item \textbf{AC-05.2:} \emph{Mając} skopiowany link, \emph{kiedy} inna osoba otworzy go w osobnej przeglądarce lub trybie incognito, \emph{wtedy} widzi ten sam ranking wraz z aktualnymi pozycjami i wynikami.
+  \item \textbf{AC-05.3:} \emph{Mając} nieprawidłowy lub nieistniejący \texttt{slug} w adresie URL, \emph{kiedy} użytkownik wejdzie na stronę, \emph{wtedy} wyświetlana jest czytelna strona błędu \texttt{404} z linkiem powrotnym na stronę główną.
+\end{itemize}
+
+\textbf{\texttt{PB-06} -- Walidacja danych i podstawowe bezpieczeństwo wejścia (NF)}
+\begin{itemize}
+  \item \textbf{AC-06.1:} \emph{Mając} dowolny formularz w aplikacji (ranking, pozycja, ocena), \emph{kiedy} użytkownik wprowadzi dane naruszające reguły (puste pole wymagane, przekroczony limit znaków, błędny protokół URL), \emph{wtedy} walidacja działa spójnie po stronie frontendu i backendu (HTTP \texttt{400}).
+  \item \textbf{AC-06.2:} \emph{Mając} pole tekstowe z wprowadzonym kodem HTML/JS (np. \texttt{<script>alert(1)</script>}), \emph{kiedy} wpis zostanie zapisany i wyświetlony na liście, \emph{wtedy} treść renderuje się jako bezpieczny tekst bez wykonania skryptu (brak podatności XSS).
+  \item \textbf{AC-06.3:} \emph{Mając} zapytania do bazy danych, \emph{kiedy} przetwarzane są parametry wejściowe od użytkownika, \emph{wtedy} wszystkie operacje wykorzystują zapytania parametryzowane (ORM / prepared statements), eliminując ryzyko SQL Injection.
+\end{itemize}
+
+\textbf{\texttt{PB-07} -- Responsywny interfejs mobilny (RWD) dla głównych widoków (NF)}
+\begin{itemize}
+  \item \textbf{AC-07.1:} \emph{Mając} widok tworzenia rankingu oraz stronę głosowania i wyników, \emph{kiedy} strona jest otwierana w szerokościach \texttt{360~px}, \texttt{768~px} oraz \texttt{1280~px}, \emph{wtedy} żaden element nie wywołuje poziomego przewijania (\emph{horizontal overflow}) ani nie nakłada się na inne teksty.
+  \item \textbf{AC-07.2:} \emph{Mając} ekran smartfona (\texttt{360~px}), \emph{kiedy} użytkownik wystawia ocenę, \emph{wtedy} przyciski ocen oraz przycisk zatwierdzenia mają minimalny obszar dotyku \texttt{40x40~px} i są wygodnie klikalne bez powiększania ekranu.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.52\textheight,keepaspectratio]{../assets/github-acceptance-criteria.png}
+  \caption{Przykładowe zgłoszenie (\texttt{[PB-01]}) w GitHub Issues z wpisanymi zadaniami wytwórczymi oraz kryteriami akceptacji w formie listy kontrolnej.}
+\end{figure}
+
+\subsection{Ogólne kryteria akceptacji / gotowości do wdrożenia całego produktu}
+Aby cały produkt \textbf{RankIt} (po zakończeniu wszystkich zaplanowanych sprintów MVP) mógł zostać uznany za gotowy do wdrożenia i końcowej prezentacji przedmiotu RPI, musi spełnić następujące ogólne kryteria gotowości:
+\begin{enumerate}
+  \item \textbf{Kompletność zakresu MVP:} Wszystkie wymagania o priorytecie \emph{Must Have} (\texttt{PB-01}--\texttt{PB-08}) są w pełni zaimplementowane, zintegrowane i działają spójnie w jednym środowisku uruchomieniowym.
+  \item \textbf{Weryfikacja scenariuszy biznesowych:} Oba scenariusze użycia opisane w sekcji 3 przechodzą poprawnie od początku do końca (testy end-to-end) na rzeczywistych danych testowych.
+  \item \textbf{Brak błędów krytycznych:} Liczba otwartych defektów o priorytecie \emph{Blocker} i \emph{Critical} wynosi 0; ewentualne drobne defekty kosmetyczne są udokumentowane w GitHub Issues.
+  \item \textbf{Bezpieczeństwo i jakość techniczna:} Wszystkie endpointy posiadają walidację wejścia, ochronę przed XSS i SQL Injection, a w module kont (\texttt{PB-08}) hasła są przechowywane wyłącznie w postaci bezpiecznych skrótów (np. \texttt{bcrypt}/\texttt{Argon2}).
+  \item \textbf{Wydajność i responsywność:} Kluczowe widoki działają poprawnie w nowoczesnych przeglądarkach (Chrome, Firefox, Edge, Safari Mobile) w zakresie \texttt{360~px -- 1920~px}, a czas ładowania rankingu do 100 pozycji nie przekracza 1,5~s.
+  \item \textbf{Gotowość wdrożeniowa i dokumentacja:} W repozytorium znajduje się zaktualizowany plik \texttt{README.md} z jednoznaczną instrukcją instalacji i uruchomienia lokalnego/produkcyjnego oraz kompletna dokumentacja projektowa w katalogu \texttt{docs/}.
+\end{enumerate}
+
+% ============================================================================
+\section{Definicja ukończenia}
+% ============================================================================
+
+\textbf{Definicja ukończenia (\emph{Definition of Done}, DoD)} określa wspólny, niezmienny w obrębie sprintu standard jakości, który musi spełnić \emph{każdy} element backlogu produktu (\texttt{PB-01}--\texttt{PB-07}), zanim zostanie przeniesiony do kolumny \texttt{Done} i zaliczony do prędkości sprintu. W odróżnieniu od kryteriów akceptacji (indywidualnych dla danej funkcji), DoD jest jednakowe dla całego przyrostu.
+
+Element backlogu produktu uznaje się za \textbf{ukończony (Done)}, gdy spełnione są łącznie wszystkie poniższe warunki:
+\begin{enumerate}
+  \item \textbf{Implementacja zgodna z zasadami repozytorium:} Kod został zaimplementowany na dedykowanej gałęzi \texttt{feature/PB-XX-...}, buduje się bez błędów i nie zawiera sekretów, haseł ani zakomentowanego martwego kodu.
+  \item \textbf{Przegląd kodu (Code Review) i integracja:} Utworzono Pull Request powiązany z odpowiadającym zgłoszeniem GitHub Issue (\texttt{Closes \#...}), PR został sprawdzony i zatwierdzony przez co najmniej jednego innego członka zespołu, a zmiany zostały scalone z gałęzią \texttt{main} bez konfliktów.
+  \item \textbf{Spełnienie kryteriów akceptacji:} Wszystkie kryteria akceptacji (AC) zdefiniowane w zgłoszeniu GitHub Issue zostały zweryfikowane pozytywnie i odhaczone na liście kontrolnej.
+  \item \textbf{Testy i brak regresji:} Napisano i uruchomiono testy jednostkowe/integracyjne dla nowej logiki biznesowej (wszystkie przechodzą), zweryfikowano brak regresji w istniejących funkcjach oraz sprawdzono widok ręcznie na desktopie i w trybie mobilnym (\texttt{360~px}).
+  \item \textbf{Brak znanych defektów blokujących:} Zgłoszenie nie posiada otwartych błędów krytycznych ani poważnych w GitHub Issues.
+  \item \textbf{Aktualizacja dokumentacji i narzędzia:} Zaktualizowano dokumentację uruchomieniową (\texttt{README.md} / opis API), zamknięto wszystkie podzadania wytwórcze (\texttt{T-XX}), przesunięto kartę do kolumny \texttt{Done} w GitHub Projects oraz uzyskano akceptację Product Ownera (Igora Jankowskiego) przed lub podczas \emph{Sprint Review}.
+\end{enumerate}
+
+% ============================================================================
+\section{Wykorzystanie AI i wnioski}
+% ============================================================================
+
+\subsection{Opis wykorzystania AI w realizacji zadania}
+W realizacji zadania narzędzia AI (duże modele językowe) wykorzystano jako wsparcie analityczne, redakcyjne i techniczne na podstawie instrukcji zadania \texttt{RPI\_2026-2027\_3\_Scrum\_Backlog} oraz dokumentacji etapu 1 (\texttt{RPI-RANKIT-ORG-001}). AI wsparło zespół w następujących obszarach:
+\begin{itemize}
+  \item przeanalizowaniu listy 10 obowiązkowych punktów raportu i zachowaniu spójności z wcześniej przyjętym szablonem LaTeX projektu RankIt (\texttt{rankit.sty}),
+  \item opracowaniu wstępnych profili dwóch person i dwóch scenariuszy biznesowych oraz zmapowaniu ich na cechy funkcjonalne i pozafunkcjonalne,
+  \item uporządkowaniu backlogu produktu według MoSCoW, zaproponowaniu podziału Sprintu 1 na 25 zadań godzinowych i weryfikacji spójności bilansu pojemności zespołu,
+  \item przygotowaniu testowalnych kryteriów akceptacji w formacie \emph{Mając -- Kiedy -- Wtedy}, listy DoD oraz pomocniczego skryptu automatyzującego zakładanie zgłoszeń w GitHub Issues.
+\end{itemize}
+
+\subsection{Przykładowe prompty i wyniki (outputy)}
+\begin{tabularx}{\textwidth}{p{0.44\textwidth}L}
+  \toprule
+  \textbf{Przykładowy prompt} & \textbf{Streszczenie wyniku (outputu) i weryfikacja zespołu} \\
+  \midrule
+  \emph{,,Na podstawie opisu aplikacji RankIt z etapu 1 opracuj 2 persony (twórca i oceniający) oraz 2 scenariusze biznesowe, a następnie wyprowadź z nich backlog produktu (funkcjonalny i pozafunkcjonalny) z priorytetami MoSCoW i estymacjami Story Points.''} & Model zaproponował profile Mai i Kacpra, 2 scenariusze (wybór lokalu oraz katalog publiczny) i 17 elementów PB (64~SP). Zespół zweryfikował skalę SP (punkt bazowy 2~SP) i doprecyzował wymagania pozafunkcjonalne (\texttt{PB-06}, \texttt{PB-07}, \texttt{PB-16}). \\
+  \addlinespace[4pt]
+  \emph{,,Dla 4-osobowego zespołu studenckiego (Sprint 1: 30.11--13.12.2026) policz pojemność brutto, rezerwę na ceremonie Scrum i pojemność netto, dobierz zakres sprintu i rozbij go na zadania w godzinach przypisane do ról z etapu 1.''} & Model wyliczył 78~h brutto, 20~h rezerwy (25,6\%) i 58~h netto, dobrał \texttt{PB-01}--\texttt{PB-07} (26~SP) i rozbił je na 25 zadań (56~h). Zespół sprawdził ręcznie bilans godzin dla każdej osoby i potwierdził przesunięcie kont (\texttt{PB-08}) do Sprintu 2. \\
+  \addlinespace[4pt]
+  \emph{,,Napisz testowalne kryteria akceptacji (Given--When--Then) dla PB-01--PB-07, ogólne kryteria gotowości produktu, DoD oraz skrypty PowerShell do zaimportowania Issues i pól do GitHub Projects.''} & Wygenerowano zestawy AC z przypadkami brzegowymi (0 głosów, XSS, błędny slug, szerokość 360~px), 6-punktowe DoD oraz skrypty \texttt{import-github-backlog.ps1} i \texttt{populate-github-project.ps1}. Zespół zaimportował dane przez REST API GitHub Projects i udokumentował widoki rzeczywistymi zrzutami ekranu. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Spostrzeżenia, korzyści i ograniczenia -- refleksje autorów}
+\begin{itemize}
+  \item \textbf{Co AI przyspieszyło najbardziej:} Największą wartością było szybkie przejście od ogólnego pomysłu aplikacji do spójnej, śledzalnej struktury dokumentu (każdy element backlogu wynika ze scenariusza, a sumy Story Points i godzin bilansują się z pojemnością zespołu). AI ułatwiło też wyłapanie wymagań pozafunkcjonalnych i przypadków negatywnych w kryteriach akceptacji, o których łatwo zapomnieć na etapie wczesnego planowania.
+  \item \textbf{Ograniczenia AI wymagające kontroli zespołu:} Model nie zna realnego grafiku studentów, rzeczywistego tempa programowania w wybranym stosie ani nie ma dostępu do prywatnego konta GitHub. W pierwszych iteracjach AI ma tendencję do proponowania zbyt optymistycznego zakresu sprintu (np. wpychania pełnego modułu logowania do Sprintu 1) lub generowania zbyt ogólnych kryteriów akceptacji bez mierzalnych progów liczbowych.
+  \item \textbf{Wniosek końcowy:} AI bardzo dobrze sprawdza się jako asystent redakcyjny, analityczny i kontroler kompletności względem listy wymagań, natomiast odpowiedzialność za decyzje produktowe, realność estymacji, obsługę narzędzia GitHub Projects oraz demonstrację przyrostu na żywo pozostaje w pełni po stronie zespołu.
+\end{itemize}
+
+% ============================================================================
+\section*{Źródła i podstawa opracowania}
+\addcontentsline{toc}{section}{Źródła i podstawa opracowania}
+\begin{itemize}
+  \item J.~Miler, K.~Łukasiewicz, E.~Zamiar, \emph{Scrum: Backlog produktu i backlog sprintu -- opis zadania}, Realizacja projektu informatycznego 2026/2027, PG WETI, Katedra Inżynierii Oprogramowania.
+  \item Zespół RankIt, \emph{Organizacja i infrastruktura projektu RankIt} (\texttt{RPI-RANKIT-ORG-001}, v1.0, 2026-10-24), \texttt{docs/output/pdf/organizacja-i-infrastruktura.pdf}.
+  \item Zespół RankIt, \emph{Szablon dokumentu projektu RankIt}, \texttt{docs/latex/szablon-dokumentu-projektu.tex} oraz \texttt{docs/latex/rankit.sty}.
+  \item K.~Schwaber, J.~Sutherland, \emph{The Scrum Guide -- The Definitive Guide to Scrum: The Rules of the Game}, 2020.
+  \item Repozytorium projektu RankIt: \href{https://github.com/elprofesoriqo/rpi}{https://github.com/elprofesoriqo/rpi}.
+  \item Tablica i backlog w GitHub Projects: \href{https://github.com/users/PitereQ767/projects/1}{https://github.com/users/PitereQ767/projects/1}.
+\end{itemize}
+
+\vfill
+\begin{center}\small RankIt \,|\, \DocId \,|\, v\DocVersion \,|\, \DocDate\end{center}
+\end{document}
